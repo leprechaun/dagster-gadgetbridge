@@ -81,7 +81,7 @@ def make_object_watch_sensor(
     description: str,
     keys: dict[str, tuple[str, str]],
     asset_selection: AssetSelection,
-    minimum_interval_seconds: int = 300,
+    minimum_interval_seconds: int = 900,
 ):
     """`keys` maps a logical name to a (bucket, key) pair to HEAD."""
 
@@ -171,7 +171,7 @@ def make_prefix_watch_sensor(
     asset_selection: AssetSelection,
     group_key_fn: Callable[[str], str] = lambda _key: "",
     partition_key_fn: Callable[[str], str] | None = None,
-    minimum_interval_seconds: int = 300,
+    minimum_interval_seconds: int = 900,
 ):
     @sensor(
         name=name,

@@ -21,7 +21,7 @@ def test_partition_key_appends_day_one():
 
 def test_owntracks_s3_sensor_wiring():
     assert owntracks_s3_sensor.name == "owntracks_s3_sensor"
-    assert owntracks_s3_sensor.minimum_interval_seconds == 300
+    assert owntracks_s3_sensor.minimum_interval_seconds == 900
     assert owntracks_s3_sensor.asset_selection == AssetSelection.assets(
         AssetKey(["owntracks", "bronze", "location_records"])
     )
