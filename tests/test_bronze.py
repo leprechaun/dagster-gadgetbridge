@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import polars as pl
 import pytest
@@ -202,21 +202,21 @@ def _ts_df(values):
 def test_timestamp_is_never_null_and_always_after_2026():
     check = _make_timestamp_check("battery_level")
     result = check(_ts_df([
-        datetime(2026, 1, 1, tzinfo=timezone.utc),
-        datetime(2026, 6, 1, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, tzinfo=UTC),
+        datetime(2026, 6, 1, tzinfo=UTC),
     ]))
     assert result.passed
     assert result.metadata["null_count"].value == 0
 
 def test_timestamp_should_never_be_null():
     check = _make_timestamp_check("battery_level")
-    result = check(_ts_df([datetime(2026, 6, 1, tzinfo=timezone.utc), None]))
+    result = check(_ts_df([datetime(2026, 6, 1, tzinfo=UTC), None]))
     assert not result.passed
     assert result.metadata["no_nulls"].value is False
 
 def test_timestamp_should_always_be_after_2026():
     check = _make_timestamp_check("battery_level")
-    result = check(_ts_df([datetime(2025, 12, 31, tzinfo=timezone.utc)]))
+    result = check(_ts_df([datetime(2025, 12, 31, tzinfo=UTC)]))
     assert not result.passed
     assert result.metadata["is_after_min_timestamp"].value is False
 
