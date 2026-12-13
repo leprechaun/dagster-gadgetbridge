@@ -204,7 +204,7 @@ AWAKE = 0
 
 
 def _ts_utc(s):
-    return datetime.datetime.fromisoformat(s).replace(tzinfo=datetime.timezone.utc)
+    return datetime.datetime.fromisoformat(s).replace(tzinfo=datetime.UTC)
 
 
 def _sleep_activity(*rows):
@@ -243,7 +243,7 @@ def test_awake_sleep_awake_produces_one_period():
     result = sleep_periods_based_on_activity(activity)
     assert result.shape[0] == 1
     # start is stored in Bangkok time; verify it represents the correct UTC instant
-    assert result["start"][0].astimezone(datetime.timezone.utc) == _ts_utc("2024-01-14 15:00:00")
+    assert result["start"][0].astimezone(datetime.UTC) == _ts_utc("2024-01-14 15:00:00")
 
 
 def test_only_sleep_is_null():
@@ -372,12 +372,12 @@ def test_sleep_sessions_sstart_send_are_relative_to_previous_midnight():
     result = sleep_sessions(sleep)
 
     expected_midnight_yday = datetime.datetime.fromtimestamp(
-        midnight - 24 * 3600, tz=datetime.timezone.utc
+        midnight - 24 * 3600, tz=datetime.UTC
     )
-    assert result["sstart"][0].astimezone(datetime.timezone.utc) == (
+    assert result["sstart"][0].astimezone(datetime.UTC) == (
         expected_midnight_yday + datetime.timedelta(minutes=30)
     )
-    assert result["send"][0].astimezone(datetime.timezone.utc) == (
+    assert result["send"][0].astimezone(datetime.UTC) == (
         expected_midnight_yday + datetime.timedelta(minutes=480)
     )
 

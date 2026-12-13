@@ -65,7 +65,7 @@ class SleepSession:
 
             actual_start = datetime.datetime.fromtimestamp(
                 self.midnight - (24 * 3600) + (start * 60),
-                tz=datetime.timezone.utc
+                tz=datetime.UTC
             )
 
             duration = end - start

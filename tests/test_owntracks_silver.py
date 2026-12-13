@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import polars as pl
 
@@ -174,7 +174,7 @@ def test_poi_preserves_row_order_and_unmatched_rows():
 # build_poi_visit_spans
 
 _GAP = timedelta(minutes=30)
-_T0 = datetime(2026, 7, 1, 12, 0, tzinfo=timezone.utc)
+_T0 = datetime(2026, 7, 1, 12, 0, tzinfo=UTC)
 
 
 def _at(minutes: int) -> datetime:

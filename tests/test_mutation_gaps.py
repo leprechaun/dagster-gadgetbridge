@@ -4,7 +4,7 @@ Each section pins behaviour that earlier tests only exercised indirectly.
 """
 
 import json
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 import polars as pl
 import pytest
@@ -57,7 +57,7 @@ def test_haversine_half_the_globe_is_pi_r():
 
 def test_today_uses_bangkok_not_the_system_clock(monkeypatch):
     # 17:30 UTC on the 5th is already the 6th in Bangkok (UTC+7)
-    instant = datetime(2026, 7, 5, 17, 30, tzinfo=timezone.utc)
+    instant = datetime(2026, 7, 5, 17, 30, tzinfo=UTC)
 
     class _FrozenDatetime(datetime):
         @classmethod
@@ -209,7 +209,7 @@ def test_every_payload_field_is_mapped():
     assert dropped == []
     assert rec == {
         "id": "abc", "user": "u", "device": "d",
-        "arrived_at": datetime(2026, 7, 1, tzinfo=timezone.utc),
+        "arrived_at": datetime(2026, 7, 1, tzinfo=UTC),
         "tst": 1, "created_at": 2, "lat": 3.5, "lon": 4.5, "alt": 5, "acc": 6, "vac": 7,
         "batt": 8, "bs": 1, "conn": "w", "ssid": "net", "bssid": "aa:bb", "tid": "ab",
         "source": "gps", "m": 2,
@@ -245,7 +245,7 @@ def test_nul_padding_around_timestamp_is_stripped():
     line = '\x002026-07-01T00:00:00Z\x00\t*\t{"_type": "location", "tst": 1}'
     (rec,), dropped = parse_rec_lines([line], "u", "d")
     assert dropped == []
-    assert rec["arrived_at"] == datetime(2026, 7, 1, tzinfo=timezone.utc)
+    assert rec["arrived_at"] == datetime(2026, 7, 1, tzinfo=UTC)
 
 
 def test_surrounding_whitespace_and_blank_lines_are_ignored():

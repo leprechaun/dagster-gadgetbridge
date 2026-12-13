@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import dagster as dg
@@ -13,7 +13,7 @@ from dagster import (
 
 from gadgetbridge_pipeline.defs.resources import column
 
-START_OF_DATA_COLLECTION = datetime(2026, 1, 1, tzinfo=timezone.utc)
+START_OF_DATA_COLLECTION = datetime(2026, 1, 1, tzinfo=UTC)
 TYPE_DS_UTC_US = pl.Datetime(time_unit='us', time_zone='UTC')
 
 _DEVICE_ID = column("DEVICE_ID", "Gadgetbridge's internal device row id, not a hardware serial")

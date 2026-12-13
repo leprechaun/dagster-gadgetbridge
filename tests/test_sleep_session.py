@@ -88,7 +88,7 @@ def test_periods_are_decoded_with_correct_stage_and_timing():
     ]
 
     expected_first_start = datetime.datetime.fromtimestamp(
-        midnight - 24 * 3600, tz=datetime.timezone.utc
+        midnight - 24 * 3600, tz=datetime.UTC
     )
     assert periods[0].start == expected_first_start
     assert periods[1].start == expected_first_start + datetime.timedelta(minutes=90)
@@ -102,7 +102,7 @@ def test_period_start_is_relative_to_previous_midnight_not_session_midnight():
 
     [period] = list(session.periods)
     assert period.start == datetime.datetime.fromtimestamp(
-        midnight - 24 * 3600, tz=datetime.timezone.utc
+        midnight - 24 * 3600, tz=datetime.UTC
     )
 
 
