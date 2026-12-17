@@ -35,16 +35,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: jdx/mise-action@v5.6.2
 
       - name: Install dependencies
-        run: uv sync --all-groups
+        run: mise run sync
 
       - name: Run ruff
-        run: uv run ruff check
+        run: mise run lint
 
       - name: Run dg deps check
-        run: uv run dg check defs
+        run: mise run check
 
       - name: Run tests
         run: uv run pytest --cov-report markdown-append:$GITHUB_STEP_SUMMARY -v tests/
@@ -125,12 +125,9 @@ jobs:
           mkdir -p $HOME/.kube
           echo "${{ secrets.KUBECONFIG_DATA }}" | base64 -d > $HOME/.kube/config
 
-      - name: Install helm
-        run: |
-          wget -q https://get.helm.sh/helm-v3.12.3-linux-amd64.tar.gz
-          tar zxvf helm-*.tar.gz
-          mv linux-amd64/helm /usr/local/bin/
-          chmod 755 /usr/local/bin/helm
+      - uses: jdx/mise-action@v5.6.2
+        with:
+          install_args: helm
 
       - name: Helm upgrade
         run: |

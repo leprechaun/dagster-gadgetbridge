@@ -1,0 +1,31 @@
+[settings]
+lockfile = true
+
+[tools]
+python = "3.14"
+uv = "latest"
+helm = "3"
+
+[tasks.sync]
+description = "Install all Python dependencies"
+run = "uv sync --all-groups"
+
+[tasks.lint]
+description = "Run ruff"
+depends = ["sync"]
+run = "uv run ruff check"
+
+[tasks.check]
+description = "Validate Dagster definitions"
+depends = ["sync"]
+run = "uv run dg check defs"
+
+[tasks.test]
+description = "Run the test suite"
+depends = ["sync"]
+run = "uv run pytest -v tests/"
+
+[tasks.dev]
+description = "Start the Dagster UI on http://localhost:3000"
+depends = ["sync"]
+run = "uv run dg dev"

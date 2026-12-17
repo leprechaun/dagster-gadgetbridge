@@ -124,8 +124,8 @@ Tests live in `tests/` and run without any external dependencies — no S3, no D
 Run tests locally:
 
 ```bash
-uv sync --all-groups
-uv run pytest -v tests/
+mise install      # Python, uv and helm, pinned in mise.toml / mise.lock
+mise run test
 ```
 
 Every run prints a coverage summary (via `pytest-cov`, configured in `pyproject.toml`). For a browsable line-by-line HTML report:
@@ -148,8 +148,7 @@ The Helm values in `helm-charts/values/prod.yaml` pin the image tag to the curre
 ## Local development
 
 ```bash
-uv sync
-dg dev
+mise run dev
 ```
 
 Open http://localhost:3000 to access the Dagster UI.
