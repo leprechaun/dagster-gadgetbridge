@@ -218,3 +218,5 @@ docs/column-catalog.md
 
 # Cut-over comparison is computed on real data: it must never leave this machine
 docs/cutover-comparison.md
+fnox.local.toml
+.fnox.local.toml

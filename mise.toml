@@ -1,10 +1,13 @@
 [settings]
 lockfile = true
 
+[secrets.fnox]
+
 [tools]
 python = "3.14"
 uv = "latest"
 helm = "3"
+fnox = "latest"
 
 [tasks.sync]
 description = "Install all Python dependencies"
@@ -25,7 +28,20 @@ description = "Run the test suite"
 depends = ["sync"]
 run = "uv run pytest -v tests/"
 
+[tasks.coverage-lcov]
+description = "Export the last test run's coverage as coverage.lcov"
+run = "uv run coverage lcov"
+
 [tasks.dev]
 description = "Start the Dagster UI on http://localhost:3000"
 depends = ["sync"]
-run = "uv run dg dev"
+run = "fnox exec -- uv run dg dev"
+
+[tasks.ci]
+description = "Run every check: lint, dg check defs and tests"
+depends = ["lint", "check", "test"]
+
+[tasks.blah]
+secrets = ["SOME_KIND_OF_SECRET_SETTING"]    # deploy gets $DEPLOY_KEY; nothing else does
+run = './test.sh'
+

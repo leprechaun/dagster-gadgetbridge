@@ -37,9 +37,6 @@ jobs:
 
       - uses: jdx/mise-action@v5.6.2
 
-      - name: Install dependencies
-        run: mise run sync
-
       - name: Run ruff
         run: mise run lint
 
@@ -47,10 +44,10 @@ jobs:
         run: mise run check
 
       - name: Run tests
-        run: uv run pytest --cov-report markdown-append:$GITHUB_STEP_SUMMARY -v tests/
+        run: mise run test -- --cov-report markdown-append:$GITHUB_STEP_SUMMARY
 
       - name: Export coverage
-        run: uv run coverage lcov
+        run: mise run coverage-lcov
 
       - uses: qltysh/qlty-action/coverage@v2
         with:
